@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>豆包视频额度</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>豆包视频额度</h1>
+      <button id="refresh" class="text-button" type="button">刷新</button>
+    </header>
+
+    <main id="list" class="list" aria-live="polite"></main>
+
+    <section class="adder">
+      <div class="adder-row">
+        <button id="import-current" class="primary" type="button">导入当前登录</button>
+        <button id="open-login" class="ghost" type="button">打开豆包</button>
+      </div>
+      <details>
+        <summary>粘贴 Cookie</summary>
+        <label class="paste-label" for="cookie-text">只粘贴会话 Cookie，不要粘贴密码</label>
+        <textarea
+          id="cookie-text"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="sessionid=...; ttwid=...; passport_csrf_token=..."
+        ></textarea>
+        <button id="import-paste" class="ghost wide" type="button">用这份 Cookie 添加</button>
+      </details>
+      <p id="notice" class="notice" role="status"></p>
+    </section>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
